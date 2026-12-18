@@ -1,11 +1,15 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
 	"net"
 	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
 	"time"
 )
 
@@ -68,15 +72,26 @@ func run(local bool, ip string) error {
 		defer lan.Close()
 		guest = lan.Addr().String()
 	}
-	hello := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	dir, err := os.MkdirTemp("", "relay-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(dir)
+	ui := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "Relay está no ar.")
 	})
-	server := &http.Server{Handler: hello, ReadHeaderTimeout: 6 * time.Second}
+	h := newHub(host, guest, filepath.Clean(dir))
+	server := &http.Server{Handler: h.handler(ui), ReadHeaderTimeout: 6 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384}
 	defer server.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	go h.housekeeping(ctx)
+	go server.Serve(loop)
 	if lan != nil {
 		go server.Serve(lan)
 	}
-	fmt.Println("Neste computador: http://" + host)
+	fmt.Println("Neste computador: http://" + host + "/#host=" + h.owner)
 	fmt.Println("Na rede local:    http://" + guest)
-	return server.Serve(loop)
+	<-ctx.Done()
+	return nil
 }
