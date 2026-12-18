@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
+	"embed"
 	"flag"
 	"fmt"
+	"io/fs"
 	"log"
 	"net"
 	"net/http"
@@ -12,6 +14,9 @@ import (
 	"path/filepath"
 	"time"
 )
+
+//go:embed all:frontend/dist
+var assets embed.FS
 
 func privateIP() string {
 	interfaces, _ := net.Interfaces()
@@ -77,11 +82,9 @@ func run(local bool, ip string) error {
 		return err
 	}
 	defer os.RemoveAll(dir)
-	ui := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Relay está no ar.")
-	})
+	ui, _ := fs.Sub(assets, "frontend/dist")
 	h := newHub(host, guest, filepath.Clean(dir))
-	server := &http.Server{Handler: h.handler(ui), ReadHeaderTimeout: 6 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384}
+	server := &http.Server{Handler: h.handler(http.FileServer(http.FS(ui))), ReadHeaderTimeout: 6 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384}
 	defer server.Close()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
