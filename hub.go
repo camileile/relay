@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"math/big"
@@ -11,6 +12,9 @@ import (
 	"os"
 	"sync"
 	"time"
+
+	"github.com/gorilla/websocket"
+	"github.com/skip2/go-qrcode"
 )
 
 const (
@@ -93,7 +97,6 @@ func (h *hub) expire(now time.Time) {
 		h.notify()
 	}
 }
-
 func (h *hub) housekeeping(ctx context.Context) {
 	t := time.NewTicker(2 * time.Second)
 	defer t.Stop()
@@ -115,18 +118,22 @@ func (h *hub) handler(ui http.Handler) http.Handler {
 	m.HandleFunc("POST /{action}", h.action)
 	m.HandleFunc("POST /file", h.upload)
 	m.HandleFunc("POST /save", h.save)
+	m.HandleFunc("GET /live", h.live)
 	m.Handle("GET /", ui)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "same-origin")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; connect-src 'self' ws://"+r.Host+"; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 		if r.Host != h.host && r.Host != h.guest {
 			w.WriteHeader(403)
 			return
 		}
-		if r.Method == "POST" && r.Header.Get("Origin") != "http://"+r.Host {
-			w.WriteHeader(403)
-			return
+		if r.Method == "POST" || r.URL.Path == "/live" {
+			if r.Header.Get("Origin") != "http://"+r.Host {
+				w.WriteHeader(403)
+				return
+			}
 		}
 		if r.URL.Path != "/file" {
 			r.Body = http.MaxBytesReader(w, r.Body, 32768)
@@ -268,4 +275,55 @@ func (h *hub) snapshot(r *http.Request, key string) (state, <-chan struct{}) {
 		}
 	}
 	return s, h.changed
+}
+
+func (h *hub) live(w http.ResponseWriter, r *http.Request) {
+	upgrader := websocket.Upgrader{}
+	c, err := upgrader.Upgrade(w, r, nil)
+	if err != nil {
+		return
+	}
+	defer c.Close()
+	c.SetReadLimit(512)
+	c.SetReadDeadline(time.Now().Add(8 * time.Second))
+	_, b, err := c.ReadMessage()
+	if err != nil {
+		return
+	}
+	key := string(b)
+	c.SetReadDeadline(time.Now().Add(50 * time.Second))
+	c.SetPongHandler(func(string) error { return c.SetReadDeadline(time.Now().Add(50 * time.Second)) })
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		for {
+			if _, _, err := c.ReadMessage(); err != nil {
+				return
+			}
+		}
+	}()
+	for {
+		s, changed := h.snapshot(r, key)
+		if changed == nil {
+			c.WriteControl(websocket.CloseMessage, websocket.FormatCloseMessage(4001, "session ended"), time.Now().Add(time.Second))
+			return
+		}
+		if s.QR != "" {
+			png, _ := qrcode.Encode(s.QR, qrcode.Medium, 480)
+			s.QR = fmt.Sprintf("data:image/png;base64,%s", base64.StdEncoding.EncodeToString(png))
+		}
+		c.SetWriteDeadline(time.Now().Add(8 * time.Second))
+		if c.WriteJSON(s) != nil {
+			return
+		}
+		select {
+		case <-done:
+			return
+		case <-changed:
+		case <-time.After(20 * time.Second):
+			if c.WriteControl(websocket.PingMessage, nil, time.Now().Add(time.Second)) != nil {
+				return
+			}
+		}
+	}
 }
