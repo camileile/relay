@@ -44,14 +44,16 @@ func privateIP() string {
 
 func main() {
 	local := flag.Bool("local", false, "Somente neste computador")
+	headless := flag.Bool("headless", false, "Mostrar endereço local no terminal")
 	addr := flag.String("ip", "", "IPv4 privado da interface local")
 	flag.Parse()
-	if err := run(*local, *addr); err != nil {
-		log.Fatal(err)
+	if err := run(*local, *headless, *addr); err != nil {
+		log.Print(err)
+		showError(err)
 	}
 }
 
-func run(local bool, ip string) error {
+func run(local, headless bool, ip string) error {
 	loop, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
 		return err
@@ -93,8 +95,11 @@ func run(local bool, ip string) error {
 	if lan != nil {
 		go server.Serve(lan)
 	}
-	fmt.Println("Neste computador: http://" + host + "/#host=" + h.owner)
-	fmt.Println("Na rede local:    http://" + guest)
-	<-ctx.Done()
-	return nil
+	start := "http://" + host + "/#host=" + h.owner
+	if headless {
+		fmt.Println(start)
+		<-ctx.Done()
+		return nil
+	}
+	return window(ctx, start)
 }
