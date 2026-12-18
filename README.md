@@ -67,10 +67,10 @@ npm ci
 npm run build
 cd ..
 
-go run .
+go run -tags desktop,production .
 ```
 
-O frontend precisa ser compilado antes do Go, porque o `go:embed` empacota a pasta `frontend/dist` dentro do executável.
+O frontend precisa ser compilado antes do Go, porque o `go:embed` empacota a pasta `frontend/dist` dentro do executável. As tags `desktop,production` são exigidas pelo Wails; sem elas, a janela não abre.
 
 | Flag | O que faz |
 | --- | --- |
@@ -92,7 +92,7 @@ Os testes sobem o `hub` com `httptest`, sem rede de verdade. Eles cobrem o parea
 ### Gerar o instalador
 
 ```powershell
-go build -ldflags "-H windowsgui" -o bin/Relay.exe .
+go build -tags desktop,production -ldflags "-w -s -H windowsgui" -o bin/Relay.exe .
 makensis installer.nsi
 ```
 
