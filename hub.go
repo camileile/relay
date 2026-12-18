@@ -13,6 +13,11 @@ import (
 	"time"
 )
 
+const (
+	maxFile  = 512 << 20
+	capacity = 1 << 30
+)
+
 type item struct {
 	ID      string
 	Name    string
@@ -31,6 +36,8 @@ type hub struct {
 	until, attemptWindow     time.Time
 	attempts                 int
 	files                    []*item
+	reserved                 int64
+	uploads                  int
 	changed                  chan struct{}
 }
 
@@ -106,6 +113,8 @@ func (h *hub) handler(ui http.Handler) http.Handler {
 	m := http.NewServeMux()
 	m.HandleFunc("POST /pair", h.pair)
 	m.HandleFunc("POST /{action}", h.action)
+	m.HandleFunc("POST /file", h.upload)
+	m.HandleFunc("POST /save", h.save)
 	m.Handle("GET /", ui)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
@@ -119,7 +128,9 @@ func (h *hub) handler(ui http.Handler) http.Handler {
 			w.WriteHeader(403)
 			return
 		}
-		r.Body = http.MaxBytesReader(w, r.Body, 32768)
+		if r.URL.Path != "/file" {
+			r.Body = http.MaxBytesReader(w, r.Body, 32768)
+		}
 		m.ServeHTTP(w, r)
 	})
 }
