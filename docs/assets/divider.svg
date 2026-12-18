@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 48" width="1280" height="48" role="presentation">
+<style>
+  .run { animation: run 4.5s cubic-bezier(.6,0,.2,1) infinite alternate; }
+  @keyframes run { from { transform: translateX(0); } to { transform: translateX(1236px); } }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="0" y="23" width="1280" height="2" rx="1" fill="#343631"/>
+<g class="run"><rect x="0" y="23" width="44" height="2" fill="#caff33" opacity=".6"/><rect x="30" y="16" width="14" height="16" rx="3" fill="#caff33"/></g>
+</svg>
