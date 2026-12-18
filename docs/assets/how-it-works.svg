@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Três passos: o PC mostra um QR code, os dois aparelhos confirmam o mesmo número e os arquivos vão nos dois sentidos.">
+<style>
+  .scan { animation: scan 2.6s ease-in-out infinite alternate; }
+  @keyframes scan { from { transform: translateY(0); } to { transform: translateY(178px); } }
+  .approve { animation: approve 4s steps(1, end) infinite; }
+  @keyframes approve { 0%, 45% { fill: #484b42; } 46%, 100% { fill: #caff33; } }
+  .tick { stroke-dasharray: 40; animation: tick 4s ease-out infinite; }
+  @keyframes tick { 0%, 46% { stroke-dashoffset: 40; } 60%, 100% { stroke-dashoffset: 0; } }
+  .eq { animation: eq 4s ease-in-out infinite; }
+  @keyframes eq { 0%, 20% { opacity: 0; } 35%, 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<g>
+  <rect x="0" y="0.5" width="400" height="419" rx="18" fill="#1b1c19" stroke="#343631"/>
+  <text x="32" y="48" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" letter-spacing="2" fill="#caff33">01 · ABRE NO PC</text>
+  <g><rect x="122" y="78" width="166" height="166" rx="8" fill="#f5f5f0"/>
+<rect x="130.0" y="86.0" width="50.0" height="50.0" fill="#111111"/>
+<rect x="137.1" y="93.1" width="35.7" height="35.7" fill="#f5f5f0"/>
+<rect x="144.3" y="100.3" width="21.4" height="21.4" fill="#111111"/>
+<rect x="230.0" y="86.0" width="50.0" height="50.0" fill="#111111"/>
+<rect x="237.1" y="93.1" width="35.7" height="35.7" fill="#f5f5f0"/>
+<rect x="244.3" y="100.3" width="21.4" height="21.4" fill="#111111"/>
+<rect x="130.0" y="186.0" width="50.0" height="50.0" fill="#111111"/>
+<rect x="137.1" y="193.1" width="35.7" height="35.7" fill="#f5f5f0"/>
+<rect x="144.3" y="200.3" width="21.4" height="21.4" fill="#111111"/>
+<rect x="130.0" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="130.0" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="130.0" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="130.0" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="137.1" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="137.1" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="137.1" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="137.1" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="137.1" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="144.3" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="144.3" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="144.3" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="151.4" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="151.4" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="151.4" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="158.6" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="158.6" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="158.6" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="158.6" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="165.7" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="165.7" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="165.7" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="165.7" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="172.9" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="172.9" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="172.9" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="172.9" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="180.0" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="93.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="107.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="114.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="128.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="187.1" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="93.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="128.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="136.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="194.3" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="114.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="121.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="128.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="201.4" y="214.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="114.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="214.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="208.6" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="86.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="93.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="100.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="121.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="128.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="136.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="215.7" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="100.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="114.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="222.9" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="230.0" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="237.1" y="214.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="200.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="244.3" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="251.4" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="251.4" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="251.4" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="251.4" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="251.4" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="143.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="214.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="221.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="258.6" y="228.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="178.9" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="265.7" y="207.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="150.3" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="157.4" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="164.6" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="171.7" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="186.0" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="193.1" width="7.4" height="7.4" fill="#111111"/>
+<rect x="272.9" y="214.6" width="7.4" height="7.4" fill="#111111"/></g>
+<rect class="scan" x="114" y="80" width="182" height="3" rx="1.5" fill="#caff33"/>
+  <text x="32" y="318" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-.6" fill="#f5f5f0">Escaneia o QR</text>
+  <text y="352" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#acafa6"><tspan x="32" dy="0">O Relay mostra um QR code e um</tspan><tspan x="32" dy="22">código de 6 dígitos. O celular abre</tspan><tspan x="32" dy="22">o link no navegador, sem app.</tspan></text>
+</g>
+<g>
+  <rect x="440" y="0.5" width="400" height="419" rx="18" fill="#1b1c19" stroke="#343631"/>
+  <text x="472" y="48" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" letter-spacing="2" fill="#caff33">02 · CONFERE</text>
+  <g font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-weight="600" text-anchor="middle">
+  <rect x="482" y="96" width="130" height="150" rx="14" fill="#161714" stroke="#484b42"/>
+  <rect x="660" y="80" width="90" height="170" rx="16" fill="#161714" stroke="#484b42"/>
+  <text x="547" y="136" font-size="11" letter-spacing="1.5" fill="#acafa6">PC</text>
+  <text x="705" y="122" font-size="11" letter-spacing="1.5" fill="#acafa6">CELULAR</text>
+  <text x="547" y="186" font-size="34" fill="#f5f5f0">482</text>
+  <text x="705" y="178" font-size="26" fill="#f5f5f0">482</text>
+  <path class="eq" d="M622 166h28M622 178h28" stroke="#caff33" stroke-width="3"/>
+  <rect class="approve" x="497" y="204" width="100" height="28" rx="7" fill="#caff33"/>
+  <path class="tick" d="M533 218l9 8 18-17" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="472" y="318" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-.6" fill="#f5f5f0">Aprova o aparelho</text>
+  <text y="352" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#acafa6"><tspan x="472" dy="0">Os dois mostram o mesmo número.</tspan><tspan x="472" dy="22">Só depois que o PC aprova é que</tspan><tspan x="472" dy="22">a sessão começa.</tspan></text>
+</g>
+<g>
+  <rect x="880" y="0.5" width="400" height="419" rx="18" fill="#1b1c19" stroke="#343631"/>
+  <text x="912" y="48" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" letter-spacing="2" fill="#caff33">03 · ENVIA</text>
+  <g>
+  <rect x="900" y="110" width="88" height="66" rx="8" fill="#161714" stroke="#484b42"/>
+  <path d="M884 182h120l-10 10H894z" fill="#252622" stroke="#484b42"/>
+  <rect x="1090" y="92" width="58" height="108" rx="12" fill="#161714" stroke="#484b42"/>
+  <g fill="none" stroke="#caff33" stroke-width="2" stroke-dasharray="3 6" opacity=".5">
+    <path id="hw1" d="M998 128C1030 104 1060 104 1086 124"/>
+    <path id="hw2" d="M1086 166C1060 188 1030 188 998 164"/>
+  </g>
+  <g><rect x="-9" y="-11" width="18" height="22" rx="3" fill="#caff33"/>
+    <animateMotion dur="3s" repeatCount="indefinite"><mpath href="#hw1"/></animateMotion></g>
+  <g><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#f5f5f0"/>
+    <text y="4" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="700" fill="#111111" text-anchor="middle">Aa</text>
+    <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#hw2"/></animateMotion></g>
+  <text x="1015" y="244" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#acafa6" text-anchor="middle">até 512 MiB por arquivo</text>
+</g>
+  <text x="912" y="318" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="-.6" fill="#f5f5f0">Manda e recebe</text>
+  <text y="352" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#acafa6"><tspan x="912" dy="0">Arquivos e textos nos dois</tspan><tspan x="912" dy="22">sentidos, com a caixa de entrada</tspan><tspan x="912" dy="22">atualizada ao vivo.</tspan></text>
+</g>
+</svg>
