@@ -1,0 +1,82 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"time"
+)
+
+func privateIP() string {
+	interfaces, _ := net.Interfaces()
+	var fallback string
+	for _, iface := range interfaces {
+		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+		addresses, _ := iface.Addrs()
+		for _, addr := range addresses {
+			ip, _, err := net.ParseCIDR(addr.String())
+			if err != nil || ip.To4() == nil || !ip.IsPrivate() {
+				continue
+			}
+			if fallback == "" {
+				fallback = ip.String()
+			}
+			if iface.Name == "Wi-Fi" || iface.Name == "Ethernet" {
+				return ip.String()
+			}
+		}
+	}
+	return fallback
+}
+
+func main() {
+	local := flag.Bool("local", false, "Somente neste computador")
+	addr := flag.String("ip", "", "IPv4 privado da interface local")
+	flag.Parse()
+	if err := run(*local, *addr); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(local bool, ip string) error {
+	loop, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		return err
+	}
+	defer loop.Close()
+	host := loop.Addr().String()
+	guest := host
+	if ip == "" {
+		ip = privateIP()
+	}
+	if local {
+		ip = ""
+	}
+	var lan net.Listener
+	if ip != "" {
+		if parsed := net.ParseIP(ip); parsed.To4() == nil || !parsed.IsPrivate() {
+			return fmt.Errorf("use o IPv4 privado deste computador")
+		}
+		lan, err = net.Listen("tcp4", net.JoinHostPort(ip, fmt.Sprint(loop.Addr().(*net.TCPAddr).Port)))
+		if err != nil {
+			return fmt.Errorf("não foi possível abrir a rede local: %w", err)
+		}
+		defer lan.Close()
+		guest = lan.Addr().String()
+	}
+	hello := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintln(w, "Relay está no ar.")
+	})
+	server := &http.Server{Handler: hello, ReadHeaderTimeout: 6 * time.Second}
+	defer server.Close()
+	if lan != nil {
+		go server.Serve(lan)
+	}
+	fmt.Println("Neste computador: http://" + host)
+	fmt.Println("Na rede local:    http://" + guest)
+	return server.Serve(loop)
+}
