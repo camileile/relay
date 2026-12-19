@@ -37,7 +37,7 @@ func (h *hub) upload(w http.ResponseWriter, r *http.Request) {
 	name := filename(r.Header.Get("X-Name"))
 	size := r.ContentLength
 	if name == "" || size < 0 || size > maxFile {
-		http.Error(w, "Confira o nome e o limite de 512 MiB por arquivo.", 413)
+		http.Error(w, "Check the file name and the 512 MiB per file limit.", 413)
 		return
 	}
 	h.mu.Lock()
@@ -53,7 +53,7 @@ func (h *hub) upload(w http.ResponseWriter, r *http.Request) {
 	}
 	if used+size > capacity || len(h.files)+h.uploads >= 50 || h.uploads >= 2 {
 		h.mu.Unlock()
-		http.Error(w, "Caixa cheia ou ocupada. Remova itens recebidos e tente novamente.", 409)
+		http.Error(w, "Inbox full or busy. Remove received items and try again.", 409)
 		return
 	}
 	peer := h.peer

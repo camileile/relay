@@ -24,8 +24,10 @@ import {
   Clock3,
   Plus,
   Inbox,
+  Languages,
 } from "lucide-react";
 import "./app.css";
+import { failure, initialLang, strings, type Lang } from "./i18n";
 
 type Item = { ID: string; Name: string; Size: number; Text: string };
 type State = {
@@ -38,7 +40,12 @@ type State = {
   Address: string;
   Inbox: Item[] | null;
 };
-type Entry = { title: string; time: string };
+type Entry = {
+  kind: "received" | "sent" | "message";
+  name: string;
+  time: Date;
+};
+type Refusal = Error & { route: string; status: number };
 const hash = new URLSearchParams(location.hash.slice(1));
 const initial = hash.has("join")
   ? ""
@@ -58,14 +65,18 @@ async function post(route: string, key: string, body: object = {}) {
     body: JSON.stringify(body),
   });
   const text = await r.text();
-  if (!r.ok)
-    throw new Error(text || "A sessão terminou ou o pedido foi recusado.");
+  if (!r.ok) throw refusal(route, r.status);
   return text;
+}
+function refusal(route: string, status: number): Refusal {
+  return Object.assign(new Error(route + " " + status), { route, status });
 }
 function App() {
   const [key, setKey] = useState(initial),
     [state, set] = useState<State>(),
     [online, onlineSet] = useState(false);
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const t = strings[lang];
   const [light, theme] = useState(localStorage.getItem("theme") === "light"),
     [code, pin] = useState(""),
     [notice, tell] = useState("");
@@ -101,13 +112,12 @@ function App() {
     clearTimeout(alertTimer.current);
     alertTimer.current = window.setTimeout(() => tell(""), 4000);
   }
-  function log(title: string) {
-    record((old) =>
-      [{ title, time: new Date().toLocaleTimeString("pt-BR") }, ...old].slice(
-        0,
-        40,
-      ),
-    );
+  function explain(err: unknown) {
+    const e = err as Partial<Refusal> & Error;
+    return e.status ? failure(t, e.route!, e.status) : e.message;
+  }
+  function log(kind: Entry["kind"], name = "") {
+    record((old) => [{ kind, name, time: new Date() }, ...old].slice(0, 40));
   }
   async function join(value: string) {
     wait(true);
@@ -115,7 +125,7 @@ function App() {
       setKey(await post("pair", "", { code: value }));
       pin("");
     } catch (err) {
-      toast((err as Error).message);
+      toast(explain(err));
     } finally {
       wait(false);
     }
@@ -123,6 +133,11 @@ function App() {
   useEffect(() => {
     if (hash.get("join")) void join(hash.get("join")!);
   }, []);
+  useEffect(() => {
+    document.documentElement.lang = t.locale;
+    document.title = t.title;
+    localStorage.setItem("lang", lang);
+  }, [lang]);
   useEffect(() => {
     document.body.classList.toggle("light", light);
     localStorage.setItem("theme", light ? "light" : "dark");
@@ -148,7 +163,7 @@ function App() {
           clearDraft();
         }
         for (const f of data.Inbox || [])
-          if (!last.current.has(f.ID)) log("Recebido · " + f.Name);
+          if (!last.current.has(f.ID)) log("received", f.Text ? "" : f.Name);
         last.current = new Set((data.Inbox || []).map((f) => f.ID));
       };
       socket.onclose = (e) => {
@@ -157,7 +172,7 @@ function App() {
         if (e.code === 4001) {
           clearDraft();
           setKey("");
-          toast("Conexão encerrada. Para voltar, faça o pareamento novamente.");
+          toast(t.sessionEnded);
           return;
         }
         timer = window.setTimeout(open, 2000);
@@ -174,7 +189,7 @@ function App() {
     try {
       await post(route, key, { id });
     } catch (e) {
-      toast((e as Error).message);
+      toast(explain(e));
     }
   }
   async function copy(text: string) {
@@ -188,11 +203,11 @@ function App() {
       const ok = document.execCommand("copy");
       el.remove();
       if (!ok) {
-        window.prompt("Copie o texto", text);
+        window.prompt(t.copyPrompt, text);
         return;
       }
     }
-    toast("Copiado.");
+    toast(t.copied);
   }
   function add(selected: FileList | null) {
     if (!selected || sending) return;
@@ -202,7 +217,7 @@ function App() {
       next.length > 50 ||
       next.reduce((n, f) => n + f.size, 0) > 1024 ** 3
     ) {
-      toast("Máximo de 512 MiB por arquivo, 50 itens e 1 GiB por lote.");
+      toast(t.limits);
       return;
     }
     choose(next);
@@ -229,28 +244,25 @@ function App() {
           xhr.onload = () =>
             xhr.status === 201
               ? resolve()
-              : reject(
-                  new Error(xhr.responseText || "Não foi possível enviar."),
-                );
-          xhr.onabort = () => reject(new Error("Envio cancelado."));
-          xhr.onerror = () =>
-            reject(new Error("Falha de conexão. Tente novamente."));
+              : reject(refusal("file", xhr.status));
+          xhr.onabort = () => reject(new Error(t.sendCancelled));
+          xhr.onerror = () => reject(new Error(t.networkFailed));
           xhr.send(file);
         });
         bytes += file.size;
         finished++;
-        log("Enviado · " + file.name);
+        log("sent", file.name);
       }
-      toast("Envio concluído. Confira a caixa de entrada no outro aparelho.");
+      toast(t.sendDone);
     } catch (err) {
-      toast((err as Error).message);
+      toast(explain(err));
     } finally {
       upload.current = null;
       busy(false);
       choose(files.slice(finished));
     }
   }
-  const remote = state?.Host ? "Celular" : "Computador";
+  const remote = state?.Host ? t.phone : t.computer;
   const connected = state?.Connected;
   return (
     <div id="stage">
@@ -264,18 +276,26 @@ function App() {
             <div className="network">
               <Wifi />
               {!online && key
-                ? "Reconectando…"
+                ? t.reconnecting
                 : state?.Local
-                  ? "Modo local"
-                  : "Rede local"}
+                  ? t.localMode
+                  : t.localNetwork}
             </div>
-            <button aria-label="Histórico" onClick={() => show(!recent)}>
+            <button aria-label={t.history} onClick={() => show(!recent)}>
               <History />
-              Histórico
+              {t.history}
+            </button>
+            <button
+              aria-label={t.switchLabel}
+              title={t.switchLabel}
+              onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+            >
+              <Languages />
+              {t.switchTo}
             </button>
             <button
               className="square"
-              aria-label="Alternar tema"
+              aria-label={t.toggleTheme}
               onClick={() => theme(!light)}
             >
               {light ? <Moon /> : <Sun />}
@@ -287,30 +307,34 @@ function App() {
             <section className="flow history">
               <button onClick={() => show(false)}>
                 <ArrowLeft />
-                Voltar
+                {t.back}
               </button>
               <div className="split">
                 <h2>
-                  Histórico<span className="accent">.</span>
+                  {t.history}
+                  <span className="accent">.</span>
                 </h2>
-                <button
-                  onClick={() => record([])}
-                  aria-label="Limpar histórico"
-                >
+                <button onClick={() => record([])} aria-label={t.clearHistory}>
                   <Trash2 />
                 </button>
               </div>
-              <p>Atividade desta janela. Fechar ou recarregar limpa a lista.</p>
+              <p>{t.historyNote}</p>
               <div className="box">
                 {records.length ? (
                   records.map((r, i) => (
                     <div key={i} className="file">
-                      <b className="ellipsis">{r.title}</b>
-                      <small>{r.time}</small>
+                      <b className="ellipsis">
+                        {r.kind === "message"
+                          ? t.messageSent
+                          : (r.kind === "sent" ? t.sent : t.received) +
+                            " · " +
+                            (r.name || t.message)}
+                      </b>
+                      <small>{r.time.toLocaleTimeString(t.locale)}</small>
                     </div>
                   ))
                 ) : (
-                  <p>Nenhuma transferência nesta janela.</p>
+                  <p>{t.historyEmpty}</p>
                 )}
               </div>
             </section>
@@ -320,12 +344,10 @@ function App() {
                 <ScanLine />
               </div>
               <h2>
-                Conectar ao PC<span className="accent">.</span>
+                {t.connectTitle}
+                <span className="accent">.</span>
               </h2>
-              <p>
-                Digite os seis números que aparecem no computador. Use somente
-                uma rede Wi-Fi de confiança.
-              </p>
+              <p>{t.connectNote}</p>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -333,7 +355,7 @@ function App() {
                 }}
               >
                 <input
-                  aria-label="Código manual"
+                  aria-label={t.manualCode}
                   className="pin"
                   inputMode="numeric"
                   autoComplete="off"
@@ -347,7 +369,7 @@ function App() {
                   className="primary"
                   disabled={waiting || code.length !== 6}
                 >
-                  {waiting ? "Conectando…" : "Pedir conexão"}
+                  {waiting ? t.connecting : t.requestConnection}
                 </button>
               </form>
             </section>
@@ -356,27 +378,21 @@ function App() {
               <div className="device big">
                 <Wifi />
               </div>
-              <h2>Conectando…</h2>
-              <p>
-                Confira se o Relay está aberto no computador e os dois aparelhos
-                estão na mesma rede.
-              </p>
+              <h2>{t.connecting}</h2>
+              <p>{t.connectingNote}</p>
             </section>
           ) : state.Code ? (
             <section className="pair">
               <div className="intro">
                 <div className="eyebrow">
-                  <Radio /> Pareamento
+                  <Radio /> {t.pairing}
                 </div>
                 <h1>
-                  Conecte seu <br />
-                  celular<span className="accent">.</span>
+                  {t.pairTitle[0]} <br />
+                  {t.pairTitle[1]}
+                  <span className="accent">.</span>
                 </h1>
-                <p>
-                  {state.Local
-                    ? "Somente neste computador. Conecte o PC ao Wi-Fi e reinicie o Relay para usar o celular."
-                    : "Na mesma rede Wi-Fi, aponte a câmera para o QR Code ou abra este endereço e digite o código."}
-                </p>
+                <p>{state.Local ? t.pairLocal : t.pairLan}</p>
                 <button className="address" onClick={() => copy(state.Address)}>
                   {state.Address}
                   <Copy />
@@ -389,21 +405,17 @@ function App() {
                     {[1, 2, 3, 4].map((i) => (
                       <i className="corner" key={i} />
                     ))}
-                    <img
-                      src={state.QR}
-                      className="wide"
-                      alt="QR Code de pareamento"
-                    />
+                    <img src={state.QR} className="wide" alt={t.qrAlt} />
                   </div>
                   <div className="code split">
                     <div>
-                      <small>Código manual</small>
+                      <small>{t.manualCode}</small>
                       <div className="digits">{group(state.Code)}</div>
                     </div>
                     <button
                       className="square"
                       onClick={() => copy(state.Code)}
-                      aria-label="Copiar código"
+                      aria-label={t.copyCode}
                     >
                       <Copy />
                     </button>
@@ -416,17 +428,14 @@ function App() {
               <div className="device big">
                 {state.Host ? <Smartphone /> : <Clock3 />}
               </div>
-              <h2>{state.Host ? "Permitir conexão?" : "Aguardando o PC"}</h2>
-              <p>
-                Confira se este número é igual nos dois aparelhos antes de
-                permitir a conexão.
-              </p>
+              <h2>{state.Host ? t.allowTitle : t.waitingTitle}</h2>
+              <p>{t.checkNote}</p>
               <div className="digits accent">{group(state.Check)}</div>
               <br />
               <div className="row">
                 <button className="outline" onClick={() => act("reset")}>
                   <X />
-                  {state.Host ? "Recusar" : "Cancelar"}
+                  {state.Host ? t.decline : t.cancel}
                 </button>
                 {state.Host && (
                   <button
@@ -434,7 +443,7 @@ function App() {
                     onClick={() => act("approve", state.Check)}
                   >
                     <Check />
-                    Permitir
+                    {t.allow}
                   </button>
                 )}
               </div>
@@ -447,32 +456,30 @@ function App() {
                     {state.Host ? <Smartphone /> : <Laptop />}
                   </div>
                   <div>
-                    <div className="eyebrow">Conectado</div>
+                    <div className="eyebrow">{t.connected}</div>
                     <b>{remote}</b>
                   </div>
                 </div>
                 <button
                   className="outline"
-                  aria-label="Desconectar"
+                  aria-label={t.disconnect}
                   onClick={() => ask()}
                 >
                   <Link2Off />
-                  Desconectar
+                  {t.disconnect}
                 </button>
               </div>
               {state.Inbox?.length ? (
                 <div className="box mb-6">
                   <div className="eyebrow">
                     <Inbox />
-                    Recebidos · {state.Inbox.length}
+                    {t.inbox} · {state.Inbox.length}
                   </div>
-                  <p className="note">
-                    Salve antes de desconectar. Os itens expiram em 15 minutos.
-                  </p>
+                  <p className="note">{t.inboxNote}</p>
                   {state.Inbox.map((f) => (
                     <div key={f.ID} className="file">
                       <div className="grow">
-                        <b>{f.Name}</b>
+                        <b>{f.Text ? t.message : f.Name}</b>
                         {f.Text ? (
                           <p className="message">{f.Text}</p>
                         ) : (
@@ -481,7 +488,7 @@ function App() {
                       </div>
                       {f.Text ? (
                         <button
-                          aria-label="Copiar mensagem"
+                          aria-label={t.copyMessage}
                           onClick={() => copy(f.Text)}
                         >
                           <Copy />
@@ -490,15 +497,15 @@ function App() {
                         <form action="/save" method="post">
                           <input type="hidden" name="key" value={key} />
                           <input type="hidden" name="id" value={f.ID} />
-                          <button className="primary" aria-label="Salvar">
+                          <button className="primary" aria-label={t.save}>
                             <Download />
-                            Salvar
+                            {t.save}
                           </button>
                         </form>
                       )}
                       <button
                         className="square"
-                        aria-label="Remover recebido"
+                        aria-label={t.removeReceived}
                         onClick={() => ask(f.ID)}
                       >
                         <Trash2 />
@@ -508,20 +515,12 @@ function App() {
                 </div>
               ) : null}
               <h2>
-                {sending
-                  ? "Enviando"
-                  : files.length
-                    ? "Tudo pronto?"
-                    : "O que vamos enviar?"}
+                {sending ? t.sending : files.length ? t.ready : t.whatToSend}
               </h2>
               <p className="sub">
                 {files.length
-                  ? files.length +
-                    (files.length === 1 ? " item · " : " itens · ") +
-                    format(total)
-                  : "Envie arquivos ou texto para o " +
-                    remote.toLowerCase() +
-                    "."}
+                  ? t.items(files.length) + " · " + format(total)
+                  : t.sendTo(remote.toLowerCase())}
               </p>
               {sending ? (
                 <div className="box">
@@ -537,7 +536,7 @@ function App() {
                     <span>
                       {rate
                         ? Math.ceil((total - done) / rate) + " s"
-                        : "Calculando…"}
+                        : t.calculating}
                     </span>
                   </div>
                   <button
@@ -545,7 +544,7 @@ function App() {
                     onClick={() => upload.current?.abort()}
                   >
                     <X />
-                    Cancelar
+                    {t.cancel}
                   </button>
                 </div>
               ) : files.length ? (
@@ -560,7 +559,7 @@ function App() {
                         </div>
                         <button
                           className="square"
-                          aria-label="Remover"
+                          aria-label={t.remove}
                           onClick={() =>
                             choose(files.filter((_, j) => i !== j))
                           }
@@ -576,11 +575,11 @@ function App() {
                       onClick={() => picker.current?.click()}
                     >
                       <Plus />
-                      Adicionar
+                      {t.add}
                     </button>
                     <button className="primary" onClick={send}>
                       <Send />
-                      Enviar
+                      {t.send}
                     </button>
                   </div>
                 </>
@@ -601,26 +600,22 @@ function App() {
                   <div className="device">
                     <FolderUp />
                   </div>
-                  <h3>
-                    {state.Host
-                      ? "Arraste os arquivos aqui"
-                      : "Escolha no celular"}
-                  </h3>
-                  <p>Até 512 MiB por arquivo.</p>
+                  <h3>{state.Host ? t.dropHere : t.pickOnPhone}</h3>
+                  <p>{t.sizeNote}</p>
                   <div className="row">
                     <button
                       className="primary"
                       onClick={() => picker.current?.click()}
                     >
                       <Paperclip />
-                      Escolher arquivos
+                      {t.chooseFiles}
                     </button>
                     <button
                       className="outline"
                       onClick={() => dialog.current?.showModal()}
                     >
                       <Type />
-                      Enviar texto
+                      {t.sendText}
                     </button>
                   </div>
                 </div>
@@ -638,59 +633,51 @@ function App() {
             </section>
           )}
         </main>
-        <footer>
-          Use apenas uma rede de confiança. A conexão local usa HTTP sem
-          criptografia.
-        </footer>
+        <footer>{t.footer}</footer>
         <dialog ref={confirmation} aria-labelledby="confirm-title">
           <h3 id="confirm-title">
-            {removeID ? "Remover este item?" : "Desconectar os aparelhos?"}
+            {removeID ? t.removeTitle : t.disconnectTitle}
           </h3>
-          <p className="sub">
-            {removeID
-              ? "A cópia temporária será apagada do Relay."
-              : "Os itens que ainda não foram salvos serão perdidos."}
-          </p>
+          <p className="sub">{removeID ? t.removeNote : t.disconnectNote}</p>
           <form method="dialog" className="row">
-            <button autoFocus>Cancelar</button>
+            <button autoFocus>{t.cancel}</button>
             <button
               className="primary"
               onClick={() => act(removeID ? "remove" : "reset", removeID)}
             >
-              Confirmar
+              {t.confirm}
             </button>
           </form>
         </dialog>
         <dialog ref={dialog}>
           <div className="split">
-            <h3>Enviar texto</h3>
-            <button aria-label="Fechar" onClick={() => dialog.current?.close()}>
+            <h3>{t.sendText}</h3>
+            <button
+              aria-label={t.close}
+              onClick={() => dialog.current?.close()}
+            >
               <X />
             </button>
           </div>
-          <textarea
-            placeholder="Escreva uma mensagem"
-            maxLength={5000}
-            ref={input}
-          />
+          <textarea placeholder={t.writeMessage} maxLength={5000} ref={input} />
           <button
             className="primary"
             onClick={async () => {
-              const t = input.current!.value.trim();
-              if (!t) return;
+              const body = input.current!.value.trim();
+              if (!body) return;
               try {
-                await post("text", key, { text: t });
-                log("Mensagem enviada");
+                await post("text", key, { text: body });
+                log("message");
                 input.current!.value = "";
                 dialog.current?.close();
-                toast("Mensagem enviada.");
+                toast(t.messageDone);
               } catch (e) {
-                toast((e as Error).message);
+                toast(explain(e));
               }
             }}
           >
             <Send />
-            Enviar mensagem
+            {t.sendMessage}
           </button>
         </dialog>
         {notice && (

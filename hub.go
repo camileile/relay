@@ -157,17 +157,17 @@ func (h *hub) pair(w http.ResponseWriter, r *http.Request) {
 		h.attempts = 0
 	}
 	if h.peer != "" {
-		http.Error(w, "Já existe um aparelho conectado ou aguardando.", 409)
+		http.Error(w, "Another device is already connected or waiting.", 409)
 		return
 	}
 	if in.Code != h.secret {
 		if h.attempts >= 5 {
-			http.Error(w, "Aguarde um minuto antes de tentar novamente.", 429)
+			http.Error(w, "Wait a minute before trying again.", 429)
 			return
 		}
 		if in.Code != h.pin {
 			h.attempts++
-			http.Error(w, "Código inválido ou expirado.", 403)
+			http.Error(w, "Invalid or expired code.", 403)
 			return
 		}
 	}
@@ -219,7 +219,7 @@ func (h *hub) action(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(409)
 			return
 		}
-		h.add(&item{Name: "Mensagem", Text: input.Text, Size: int64(len(input.Text)), from: key})
+		h.add(&item{Name: "Message", Text: input.Text, Size: int64(len(input.Text)), from: key})
 	case "remove":
 		for i, f := range h.files {
 			if f.ID == input.ID && f.from != key {
