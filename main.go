@@ -43,9 +43,9 @@ func privateIP() string {
 }
 
 func main() {
-	local := flag.Bool("local", false, "Somente neste computador")
-	headless := flag.Bool("headless", false, "Mostrar endereço local no terminal")
-	addr := flag.String("ip", "", "IPv4 privado da interface local")
+	local := flag.Bool("local", false, "This computer only, without the local network")
+	headless := flag.Bool("headless", false, "Print the local address instead of opening a window")
+	addr := flag.String("ip", "", "Private IPv4 address of the local network interface")
 	flag.Parse()
 	if err := run(*local, *headless, *addr); err != nil {
 		log.Print(err)
@@ -70,11 +70,11 @@ func run(local, headless bool, ip string) error {
 	var lan net.Listener
 	if ip != "" {
 		if parsed := net.ParseIP(ip); parsed.To4() == nil || !parsed.IsPrivate() {
-			return fmt.Errorf("use o IPv4 privado deste computador")
+			return fmt.Errorf("use this computer's private IPv4 address")
 		}
 		lan, err = net.Listen("tcp4", net.JoinHostPort(ip, fmt.Sprint(loop.Addr().(*net.TCPAddr).Port)))
 		if err != nil {
-			return fmt.Errorf("não foi possível abrir a rede local: %w", err)
+			return fmt.Errorf("couldn't open the local network: %w", err)
 		}
 		defer lan.Close()
 		guest = lan.Addr().String()
