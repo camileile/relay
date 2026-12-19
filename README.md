@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="Relay: do PC pro celular pelo seu Wi-Fi. Um notebook e um celular trocando arquivos e mensagens, com o código de pareamento 475 367." width="100%">
+<img src="docs/assets/hero.svg" alt="Relay: from PC to phone, over your Wi-Fi. A laptop and a phone trading files and messages, with the pairing code 475 367." width="100%">
 
 <br>
 
@@ -12,51 +12,54 @@
 ![Wails](https://img.shields.io/badge/Wails-2.17-111111?style=flat-square&labelColor=111111&color=F5F5F0)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-111111?style=flat-square&labelColor=111111&color=F5F5F0)
 
-**[Como funciona](#como-funciona)** · **[Rodar localmente](#rodar-localmente)** · **[API](#api)** · **[Segurança](#segurança)** · **[Identidade visual](#identidade-visual)**
+**English** · **[Português](README.pt-BR.md)**
+
+**[How it works](#how-it-works)** · **[Run locally](#run-locally)** · **[API](#api)** · **[Security](#security)** · **[Visual identity](#visual-identity)**
 
 </div>
 
 <br>
 
-O **Relay** passa arquivos e textos entre o PC e o celular pela rede Wi-Fi de casa. Sem nuvem, sem conta e sem instalar nada no celular: o PC roda um servidor pequeno em Go, mostra um QR code, e o celular abre o app direto no navegador.
+**Relay** moves files and text between your PC and your phone over your home Wi-Fi. No cloud, no account and nothing to install on the phone: the PC runs a small Go server, shows a QR code, and the phone opens the app right in the browser.
 
-> O nome é o revezamento: um aparelho passa o bastão pro outro, sem ninguém no meio. As duas setas do logo são essa troca, uma indo e outra voltando.
+> The name is the relay race: one device hands the baton to the other, with nobody in between. The two arrows in the logo are that handoff, one going and one coming back.
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
-## Como funciona
+## How it works
 
-<img src="docs/assets/how-it-works.svg" alt="Três passos: o PC mostra um QR code, os dois aparelhos confirmam o mesmo número e os arquivos vão nos dois sentidos." width="100%">
+<img src="docs/assets/how-it-works.svg" alt="Three steps: the PC shows a QR code, both devices confirm the same number and files go both ways." width="100%">
 
-1. **Abre no PC.** O Relay sobe um servidor HTTP no `127.0.0.1` e no IPv4 privado do PC, e mostra um QR code e um código de 6 dígitos.
-2. **Confere.** O celular escaneia o QR (ou digita o código). Os dois aparelhos mostram o mesmo número de conferência, e a sessão só começa depois que o PC aprova.
-3. **Manda e recebe.** Arquivos de até 512 MiB e textos vão nos dois sentidos. Cada tela recebe o estado novo na hora, por WebSocket.
+1. **Open on the PC.** Relay starts an HTTP server on `127.0.0.1` and on the PC's private IPv4 address, and shows a QR code and a 6-digit code.
+2. **Check.** The phone scans the QR (or types the code). Both devices show the same check number, and the session only starts after the PC approves it.
+3. **Send and receive.** Files up to 512 MiB and text go both ways. Each screen gets the new state right away over a WebSocket.
 
 <p align="center">
-  <img src="docs/pairing.png" alt="Tela de pareamento no PC, com QR code e código manual" width="49%">
-  <img src="docs/inbox.png" alt="Caixa de entrada no PC com uma mensagem e um arquivo recebidos do celular" width="49%">
+  <img src="docs/pairing.png" alt="Pairing screen on the PC, with the QR code and the manual code" width="49%">
+  <img src="docs/inbox.png" alt="Inbox on the PC with a message and a file received from the phone" width="49%">
 </p>
 
-## O que ele faz
+## What it does
 
 |  |  |
 | --- | --- |
-| **Um executável só** | O frontend em React é embutido no binário com `go:embed`. No Windows, abre numa janela nativa (Wails + WebView2). |
-| **Nada pra instalar no celular** | O celular usa o próprio navegador. |
-| **Nos dois sentidos** | Do PC pro celular e do celular pro PC, arquivos e textos. |
-| **Ao vivo** | A caixa de entrada atualiza sozinha por WebSocket, com ping a cada 20 segundos pra detectar queda. |
-| **Some depois** | Itens expiram em 15 minutos e os arquivos ficam numa pasta temporária, apagada quando o Relay fecha. |
-| **Noite e Dia** | Tema escuro como padrão e tema claro, com layout pensado pro celular. |
+| **One executable** | The React frontend is embedded in the binary with `go:embed`. On Windows it opens in a native window (Wails + WebView2). |
+| **Nothing to install on the phone** | The phone uses its own browser. |
+| **Both ways** | PC to phone and phone to PC, files and text. |
+| **Live** | The inbox updates by itself over a WebSocket, with a ping every 20 seconds to catch dropped connections. |
+| **Gone afterwards** | Items expire after 15 minutes and files live in a temporary folder that is deleted when Relay closes. |
+| **English and Portuguese** | The app follows the browser language and has a PT/EN button in the header. |
+| **Night and Day** | Dark theme by default plus a light theme, with a layout made for phones. |
 
 <p align="center">
-  <img src="docs/phone.png" alt="Tela do celular conectado, pronta para enviar arquivos ou texto" width="260">
+  <img src="docs/phone.png" alt="Phone screen while connected, ready to send files or text" width="260">
 </p>
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
-## Rodar localmente
+## Run locally
 
-**Você vai precisar de:** Go 1.27+ e Node.js 22+. No Windows 10 e 11, o WebView2 já vem instalado.
+**You'll need:** Go 1.27+ and Node.js 22+. WebView2 already ships with Windows 10 and 11.
 
 ```powershell
 git clone https://github.com/camileile/relay.git
@@ -70,53 +73,55 @@ cd ..
 go run -tags desktop,production .
 ```
 
-O frontend precisa ser compilado antes do Go, porque o `go:embed` empacota a pasta `frontend/dist` dentro do executável. As tags `desktop,production` são exigidas pelo Wails; sem elas, a janela não abre.
+The frontend has to be built before Go, because `go:embed` packs the `frontend/dist` folder into the executable. Wails requires the `desktop,production` tags; without them the window won't open.
 
-| Flag | O que faz |
+| Flag | What it does |
 | --- | --- |
-| `-local` | Só neste computador, sem abrir a rede local |
-| `-ip 192.168.x.x` | Escolhe qual IPv4 privado usar, se o PC tiver mais de uma rede |
-| `-headless` | Mostra o endereço no terminal em vez de abrir a janela |
+| `-local` | This computer only, without opening the local network |
+| `-ip 192.168.x.x` | Picks which private IPv4 address to use when the PC has more than one network |
+| `-headless` | Prints the address in the terminal instead of opening a window |
 
 > [!TIP]
-> Se o celular não abrir o endereço, confira se os dois estão no mesmo Wi-Fi e se o Firewall do Windows liberou o Relay na rede privada.
+> If the phone can't open the address, check that both devices are on the same Wi-Fi and that Windows Firewall allowed Relay on private networks.
 
-### Testes
+### Tests
 
 ```powershell
 go test ./...
 ```
 
-Os testes sobem o `hub` com `httptest`, sem rede de verdade. Eles cobrem o pareamento (PIN, link secreto, aprovação, limite de tentativas), a checagem de `Host`/`Origin` e do papel de cada aparelho, a ida e volta de arquivos com nomes maliciosos (`../../anexo ã.bin`), a expiração e limpeza dos temporários, e os uploads incompletos ou grandes demais.
+The tests run the `hub` with `httptest`, without a real network. They cover pairing (PIN, secret link, approval, attempt limit), the `Host`/`Origin` checks and each device's role, files going both ways with malicious names (`../../anexo ã.bin`), expiry and cleanup of temporary files, and incomplete or oversized uploads.
 
-### Gerar o instalador
+### Build the installer
 
 ```powershell
 go build -tags desktop,production -ldflags "-w -s -H windowsgui" -o bin/Relay.exe .
 makensis installer.nsi
 ```
 
-O instalador sai em `bin/Relay-Setup.exe`, instala por usuário (sem pedir administrador) e cria o atalho no Menu Iniciar.
+The installer is written to `bin/Relay-Setup.exe`. It installs per user (no administrator prompt) and adds a Start Menu shortcut.
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
 ## API
 
-Todas as rotas exigem `Host` igual ao endereço do Relay. Os `POST` e o WebSocket também exigem `Origin` do mesmo endereço. A chave da sessão vai no header `X-Relay`.
+Every route requires a `Host` that matches Relay's address. `POST` requests and the WebSocket also require an `Origin` from that same address. The session key goes in the `X-Relay` header.
 
-| Método | Rota | O que faz |
+| Method | Route | What it does |
 | --- | --- | --- |
-| `POST` | `/pair` | O celular pede pareamento com o PIN ou o segredo do QR e recebe a sua chave |
-| `POST` | `/approve` | O PC aprova o celular informando o número de conferência |
-| `POST` | `/text` | Envia uma mensagem de texto (até 20 mil caracteres) |
-| `POST` | `/file` | Envia um arquivo; o nome vai em `X-Name` e o tamanho em `Content-Length` |
-| `POST` | `/save` | Baixa um arquivo recebido (formulário com `key` e `id`) |
-| `POST` | `/remove` | Apaga um item recebido |
-| `POST` | `/reset` | Encerra a sessão e gera códigos novos |
-| `GET` | `/live` | WebSocket; a primeira mensagem é a chave, depois chega o estado a cada mudança |
+| `POST` | `/pair` | The phone asks to pair with the PIN or the QR secret and gets its own key |
+| `POST` | `/approve` | The PC approves the phone by sending the check number |
+| `POST` | `/text` | Sends a text message (up to 20,000 characters) |
+| `POST` | `/file` | Sends a file; the name goes in `X-Name` and the size in `Content-Length` |
+| `POST` | `/save` | Downloads a received file (form with `key` and `id`) |
+| `POST` | `/remove` | Deletes a received item |
+| `POST` | `/reset` | Ends the session and creates new codes |
+| `GET` | `/live` | WebSocket; the first message is the key, then the state arrives on every change |
+
+Errors come back as status codes (`403`, `409`, `413`, `429`) with a short English message; the interface turns them into text in the user's language.
 
 <details>
-<summary><b>Formato do estado no WebSocket</b></summary>
+<summary><b>WebSocket state format</b></summary>
 
 <br>
 
@@ -130,79 +135,80 @@ Todas as rotas exigem `Host` igual ao endereço do Relay. Os `POST` e o WebSocke
   "Address": "",
   "QR": "",
   "Inbox": [
-    { "ID": "…", "Name": "foto-praia.jpg", "Size": 4404019, "Text": "" },
-    { "ID": "…", "Name": "Mensagem", "Size": 38, "Text": "https://…" }
+    { "ID": "…", "Name": "beach-trip.jpg", "Size": 4404019, "Text": "" },
+    { "ID": "…", "Name": "Message", "Size": 38, "Text": "https://…" }
   ]
 }
 ```
 
-Antes da aprovação, o PC recebe `Address`, `Code` e `QR` (um PNG em data URL), e os dois lados recebem `Check`. Depois, cada aparelho só vê na `Inbox` o que o **outro** mandou. Quando a sessão acaba, o servidor fecha o socket com o código `4001`.
+Before approval, the PC gets `Address`, `Code` and `QR` (a PNG data URL), and both sides get `Check`. After that, each device only sees in `Inbox` what the **other** one sent. When the session ends, the server closes the socket with code `4001`.
 
 </details>
 
-### Limites
+### Limits
 
-| O quê | Limite |
+| What | Limit |
 | --- | --- |
-| Tentativas de PIN | 5 por minuto |
-| Pedido de pareamento sem aprovação | expira em 90 segundos |
-| Sessão sem ninguém conectado | códigos novos a cada 5 minutos |
-| Sessão conectada sem uso | encerra em 30 minutos |
-| Item recebido | expira em 15 minutos |
-| Arquivo | 512 MiB cada, 1 GiB no total, 2 envios ao mesmo tempo |
-| Caixa de entrada | 50 itens |
+| PIN attempts | 5 per minute |
+| Pairing request without approval | expires in 90 seconds |
+| Session with nobody connected | new codes every 5 minutes |
+| Idle connected session | ends after 30 minutes |
+| Received item | expires in 15 minutes |
+| File | 512 MiB each, 1 GiB in total, 2 uploads at a time |
+| Inbox | 50 items |
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
-## Segurança
+## Security
 
-O Relay foi pensado pra uma rede de confiança, como o Wi-Fi de casa. A conexão é HTTP sem criptografia, e o app avisa isso na tela.
+Relay is meant for a network you trust, like your home Wi-Fi. The connection is unencrypted HTTP, and the app says so on screen.
 
-- **Um celular por vez.** Enquanto existe um aparelho conectado ou aguardando, novos pedidos de pareamento são recusados.
-- **Aprovação dupla.** Acertar o PIN não basta: o PC precisa confirmar o mesmo número que aparece no celular.
-- **Chaves por papel.** A chave do PC só vale vinda do loopback (`127.0.0.1`) e pelo endereço local; a do celular é gerada no pareamento e morre no reset.
-- **Host e Origin.** Requisições com outro `Host` ou com `Origin` de outro site são recusadas, o que bloqueia DNS rebinding e CSRF.
-- **Nome de arquivo é só rótulo.** O nome enviado é limpo (sem caminho, sem caracteres de controle) e o arquivo é salvo com um nome temporário aleatório.
-- **Headers.** CSP restrita, `nosniff`, `Referrer-Policy: same-origin`, `frame-ancestors 'none'` e `Cache-Control: no-store`.
-- **Limites de leitura.** Corpo JSON de no máximo 32 KiB, headers de 16 KiB e timeouts no servidor HTTP.
+- **One phone at a time.** While a device is connected or waiting, new pairing requests are refused.
+- **Two-step approval.** Getting the PIN right isn't enough: the PC has to confirm the same number shown on the phone.
+- **Keys per role.** The PC's key only works from loopback (`127.0.0.1`) and through the local address; the phone's key is created at pairing and dies on reset.
+- **Host and Origin.** Requests with another `Host` or an `Origin` from another site are refused, which blocks DNS rebinding and CSRF.
+- **A file name is just a label.** The uploaded name is cleaned (no path, no control characters) and the file is stored under a random temporary name.
+- **Headers.** Strict CSP, `nosniff`, `Referrer-Policy: same-origin`, `frame-ancestors 'none'` and `Cache-Control: no-store`.
+- **Read limits.** JSON bodies up to 32 KiB, headers up to 16 KiB and timeouts on the HTTP server.
 
-## Arquitetura
+## Architecture
 
 ```text
 relay/
-├── main.go               Descobre o IP da rede, abre os listeners e sobe o servidor
-├── hub.go                Estado da sessão: pareamento, aprovação, mensagens, expiração e WebSocket
-├── files.go              Upload em streaming pra pasta temporária e download dos recebidos
-├── hub_test.go           Testes do hub com httptest
-├── window_windows.go     Janela nativa com Wails e caixa de erro do Windows
-├── window_other.go       Fora do Windows, só mostra o endereço no terminal
-├── installer.nsi         Instalador NSIS
-└── frontend/             React 19, TypeScript, Tailwind CSS 4 e Vite
-    ├── src.tsx           Telas de pareamento, envio e caixa de entrada
-    └── app.css           Tokens de cor e tipografia
+├── main.go               Finds the network IP, opens the listeners and starts the server
+├── hub.go                Session state: pairing, approval, messages, expiry and WebSocket
+├── files.go              Streams uploads to a temporary folder and serves received files
+├── hub_test.go           Hub tests with httptest
+├── window_windows.go     Native window with Wails and the Windows error dialog
+├── window_other.go       Outside Windows, just prints the address in the terminal
+├── installer.nsi         NSIS installer
+└── frontend/             React 19, TypeScript, Tailwind CSS 4 and Vite
+    ├── src.tsx           Pairing, sending and inbox screens
+    ├── i18n.ts           English and Portuguese strings
+    └── app.css           Color and typography tokens
 ```
 
-Todo o estado fica num único `hub`, protegido por um `sync.Mutex`. Cada mudança fecha o channel `changed` e cria outro: isso acorda de uma vez todas as conexões de WebSocket que estão esperando, sem que quem mudou o estado precise saber quantas são. Os uploads reservam espaço antes de começar e gravam fora do lock, então um arquivo grande não trava o resto do app.
+All state lives in a single `hub`, guarded by a `sync.Mutex`. Every change closes the `changed` channel and creates a new one: that wakes every waiting WebSocket connection at once, without whoever changed the state needing to know how many there are. Uploads reserve space before they start and write outside the lock, so a large file doesn't block the rest of the app.
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
-## Identidade visual
+## Visual identity
 
-<img src="docs/assets/palette.svg" alt="Paleta do Relay: grafite #111111, limão #CAFF33, papel #F5F5F0 e musgo #506F00." width="100%">
+<img src="docs/assets/palette.svg" alt="Relay palette: graphite #111111, lime #CAFF33, paper #F5F5F0 and moss #506F00." width="100%">
 
-- **Duas cores fazem o trabalho.** O grafite `#111111` é o fundo e o limão `#CAFF33` é o sinal: ação principal, estado conectado e o logo. No tema claro, o sinal vira musgo `#506F00` pra manter o contraste.
-- **Tipografia.** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) nos títulos e textos e [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) nos códigos, rótulos e tamanhos de arquivo.
-- **Forma.** Cartões com cantos arredondados, bordas finas e brilho verde só onde existe conexão.
-- **Voz.** Curta e em português: "Conecte seu celular.", "O que vamos enviar?", "Envio concluído. Confira a caixa de entrada no outro aparelho."
+- **Two colors do the work.** Graphite `#111111` is the background and lime `#CAFF33` is the signal: main action, connected state and the logo. On the light theme the signal turns moss `#506F00` to keep the contrast.
+- **Typography.** [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) for headings and body text and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) for codes, labels and file sizes.
+- **Shape.** Rounded cards, thin borders and a green glow only where there's a connection.
+- **Voice.** Short and direct: "Connect your phone.", "What are we sending?", "Sent. Check the inbox on the other device."
 
-Os tokens estão em [`frontend/app.css`](frontend/app.css) e o logo em [`frontend/public/mark.svg`](frontend/public/mark.svg).
+The tokens live in [`frontend/app.css`](frontend/app.css), the strings in [`frontend/i18n.ts`](frontend/i18n.ts) and the logo in [`frontend/public/mark.svg`](frontend/public/mark.svg).
 
 <br>
 
 <div align="center">
 
-<img src="frontend/public/mark.svg" alt="Logo do Relay" width="48">
+<img src="frontend/public/mark.svg" alt="Relay logo" width="48">
 
-<sub><b>Relay</b> · do PC pro celular, pelo seu Wi-Fi.</sub>
+<sub><b>Relay</b> · from PC to phone, over your Wi-Fi.</sub>
 
 </div>
