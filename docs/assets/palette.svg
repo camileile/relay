@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" width="1280" height="200" role="img" aria-label="Paleta do Relay: grafite #111111, limão #CAFF33, papel #F5F5F0 e musgo #506F00.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" width="1280" height="200" role="img" aria-label="Relay palette: graphite #111111, lime #CAFF33, paper #F5F5F0 and moss #506F00.">
 <g>
   <rect x="4" y="4" width="304" height="192" rx="16" fill="#111111" stroke="#484b42"/>
-  <text x="28" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#f5f5f0">Grafite</text>
+  <text x="28" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#f5f5f0">Graphite</text>
   <text x="28" y="150" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" fill="#f5f5f0">#111111</text>
-  <text x="28" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#f5f5f0" opacity=".75">Fundo da marca</text>
+  <text x="28" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#f5f5f0" opacity=".75">Brand background</text>
 </g><g>
   <rect x="324" y="4" width="304" height="192" rx="16" fill="#caff33"/>
-  <text x="348" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#111111">Limão</text>
+  <text x="348" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#111111">Lime</text>
   <text x="348" y="150" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" fill="#111111">#CAFF33</text>
-  <text x="348" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#111111" opacity=".75">Sinal: ação, conexão, logo</text>
+  <text x="348" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#111111" opacity=".75">Signal: action, connection, logo</text>
 </g><g>
   <rect x="644" y="4" width="304" height="192" rx="16" fill="#f5f5f0"/>
-  <text x="668" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#111111">Papel</text>
+  <text x="668" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#111111">Paper</text>
   <text x="668" y="150" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" fill="#111111">#F5F5F0</text>
-  <text x="668" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#111111" opacity=".75">Texto e fundo do tema claro</text>
+  <text x="668" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#111111" opacity=".75">Text and light theme background</text>
 </g><g>
   <rect x="964" y="4" width="304" height="192" rx="16" fill="#506f00"/>
-  <text x="988" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#f5f5f0">Musgo</text>
+  <text x="988" y="52" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#f5f5f0">Moss</text>
   <text x="988" y="150" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" fill="#f5f5f0">#506F00</text>
-  <text x="988" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#f5f5f0" opacity=".75">Sinal no tema claro</text>
+  <text x="988" y="174" font-family="'Space Grotesk','Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#f5f5f0" opacity=".75">Signal on the light theme</text>
 </g>
 </svg>
