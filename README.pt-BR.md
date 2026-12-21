@@ -26,6 +26,18 @@ O **Relay** passa arquivos e textos entre o PC e o celular pela rede Wi-Fi de ca
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
+## Do pedido à caixa de entrada
+
+O QR e o código manual levam ao mesmo pedido. A aprovação no computador libera a troca. O número de conferência ajuda a perceber, antes de aceitar, se o pedido veio do aparelho esperado.
+
+| Ação | Onde acompanhar |
+| --- | --- |
+| Conferir o número, aprovar e receber mudanças de estado | [hub.go](hub.go) |
+| Enviar e receber arquivos | [files.go](files.go) |
+| Alternar entre pareamento e caixa de entrada | [Interface React](frontend/src.tsx) |
+
+Os itens expiram em 15 minutos. Salve uma cópia local do que quiser manter.
+
 ## Como funciona
 
 <img src="docs/assets/how-it-works.pt-BR.svg" alt="Três passos: o PC mostra um QR code, os dois aparelhos confirmam o mesmo número e os arquivos vão nos dois sentidos." width="100%">

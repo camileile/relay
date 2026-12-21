@@ -26,6 +26,18 @@
 
 <img src="docs/assets/divider.svg" alt="" width="100%">
 
+## From request to inbox
+
+The QR and manual code lead to the same request. Compare the number on both screens before approving it on the PC.
+
+| Action | Follow the code |
+| --- | --- |
+| Compare, approve and receive state updates | [hub.go](hub.go) |
+| Send and receive files | [files.go](files.go) |
+| Switch between pairing and inbox | [React interface](frontend/src.tsx) |
+
+Items expire after 15 minutes. Save a local copy of anything you want to keep.
+
 ## How it works
 
 <img src="docs/assets/how-it-works.svg" alt="Three steps: the PC shows a QR code, both devices confirm the same number and files go both ways." width="100%">
